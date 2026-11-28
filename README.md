@@ -1,6 +1,6 @@
 # Consult Gemini
 
-![consult gemini wordmark in ivory over a cobalt-blue ribbon](assets/consult-gemini-banner.jpg)
+<img src="assets/consult-gemini-banner.jpg" alt="consult gemini wordmark in ivory over a cobalt-blue ribbon" width="600">
 
 I like working in the Codex app. GPT sometimes misses the mark for me on creative work, UI design and refinement, or writing that sounds natural. This skill brings Gemini into Codex for a second opinion on those tasks.
 
@@ -21,4 +21,6 @@ Create an API key and set it in the shell Codex uses. To keep it across sessions
 export GEMINI_API_KEY="YOUR_KEY"
 ```
 
-In the Codex app, type `$consult-gemini` with your request. The default model is `gemini-4-hydrogen`. Set `GEMINI_MODEL` to choose a different primary model.
+In the Codex app, type `$consult-gemini` with your request.
+
+The default model is `gemini-4-hydrogen`. Set `GEMINI_MODEL` to choose a different primary model. If the primary model returns HTTP 503 or 504, the script retries once. If the retry fails, it falls back to `gemini-3.5-flash-lite`.
